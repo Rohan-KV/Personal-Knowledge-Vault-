@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <h2>Create a New Note</h2>
+    <p>Write clearly, add tags, and mark important ideas for quick retrieval.</p>
+  </div>
+  <a class="ghost-link" href="{{ url_for('notes') }}">Back to Notes</a>
+</section>
+
+<section class="card form-shell">
+  <form method="post" class="note-form">
+    <label>Title</label>
+    <input type="text" name="title" required placeholder="Example: SQLite Transactions">
+
+    <label>Content</label>
+    <textarea name="content" rows="11" required placeholder="Add your detailed notes here..."></textarea>
+
+    <label>Tags (comma-separated)</label>
+    <input type="text" name="tags" placeholder="python, sql, backend">
+
+    <label class="checkbox">
+      <input type="checkbox" name="important" value="1"> Mark as important
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">Create Note</button>
+      <a class="ghost-link" href="{{ url_for('notes') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

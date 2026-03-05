@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <h2>Your Knowledge Vault</h2>
+    <p>Search, filter, and manage your notes from one clean workspace.</p>
+  </div>
+  <a href="{{ url_for('create_note') }}">+ New Note</a>
+</section>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <section class="card filter-card sticky">
+      <h3>Find Notes</h3>
+      <form method="get" class="filters stacked">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search title/content">
+        <select name="tag">
+          <option value="">All tags</option>
+          {% for t in all_tags %}
+            <option value="{{ t.name }}" {% if tag == t.name %}selected{% endif %}>{{ t.name }}</option>
+          {% endfor %}
+        </select>
+        <select name="archived">
+          <option value="0" {% if archived == "0" %}selected{% endif %}>Active</option>
+          <option value="1" {% if archived == "1" %}selected{% endif %}>Archived</option>
+          <option value="all" {% if archived == "all" %}selected{% endif %}>All</option>
+        </select>
+        <label class="checkbox">
+          <input type="checkbox" name="important" value="1" {% if important %}checked{% endif %}> Important only
+        </label>
+        <button type="submit">Apply Filters</button>
+      </form>
+    </section>
+  </aside>
+
+  <section class="feed">
+    <section class="card">
+      <div class="notes-head">
+        <h3>Notes</h3>
+        <span class="count">{{ notes|length }} total</span>
+      </div>
+      {% if not notes %}
+        <p>No notes found for this filter.</p>
+      {% endif %}
+      <div class="note-list">
+        {% for note in notes %}
+          <article class="note">
+            <div class="note-head">
+              <h3>{{ note.title }}</h3>
+              <div class="badges">
+                {% if note.important %}<span class="badge imp">important</span>{% endif %}
+                {% if note.archived %}<span class="badge arc">archived</span>{% endif %}
+              </div>
+            </div>
+            <p class="meta">Created: {{ note.created_at }} | Updated: {{ note.updated_at }}</p>
+            <p>{{ note.content }}</p>
+            <p class="meta">Tags: {{ note.tags if note.tags else "-" }}</p>
+            <div class="actions">
+              <a href="{{ url_for('edit_note', note_id=note.id) }}">Edit</a>
+              <form method="post" action="{{ url_for('toggle_important', note_id=note.id) }}">
+                <button type="submit">{{ "Unmark Important" if note.important else "Mark Important" }}</button>
+              </form>
+              <form method="post" action="{{ url_for('toggle_archived', note_id=note.id) }}">
+                <button type="submit">{{ "Unarchive" if note.archived else "Archive" }}</button>
+              </form>
+              <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}" onsubmit="return confirm('Delete this note?');">
+                <button type="submit" class="danger">Delete</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+</div>
+{% endblock %}

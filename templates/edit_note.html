@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <h2>Edit Note</h2>
+    <p>Update your content, tags, and status.</p>
+  </div>
+  <a class="ghost-link" href="{{ url_for('notes') }}">Back to Notes</a>
+</section>
+
+<section class="card form-shell">
+  <form method="post" class="note-form">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ note.title }}" required>
+    <label>Content</label>
+    <textarea name="content" rows="11" required>{{ note.content }}</textarea>
+    <label>Tags (comma-separated)</label>
+    <input type="text" name="tags" value="{{ tag_text }}">
+    <label class="checkbox">
+      <input type="checkbox" name="important" value="1" {% if note.important %}checked{% endif %}> Important
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="archived" value="1" {% if note.archived %}checked{% endif %}> Archived
+    </label>
+    <div class="form-actions">
+      <button type="submit">Save Changes</button>
+      <a class="ghost-link" href="{{ url_for('notes') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
